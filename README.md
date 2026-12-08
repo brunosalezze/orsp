@@ -14,14 +14,6 @@ Solutions are encoded as random keys, and a greedy insertion heuristic decodes t
 - **SA**: simulated annealing;
 - **ILS**: iterated local search.
 
-This single C++23 program replaces the three code bases used for the paper:
-
-- ORSP-SantaCasa, the case-study program;
-- ORSP-Australia, the program for the literature instances of Burdett and Kozan (2018);
-- RKO_Cpp v1.0, the RKO framework.
-
-It reproduces the decoder of the case-study program exactly, including the 40 best solutions of the paper's case-study table, and decodes 1.4 to 2.6 times faster. On the same computer and with the same time limits, it found better solutions than both original programs in every comparison we ran. Numbers are in [What changed](#what-changed-from-the-original-programs).
-
 **Contents:**
 [Quick start](#quick-start) ·
 [Building](#building) ·
