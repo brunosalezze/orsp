@@ -1,12 +1,12 @@
 MIT License
 
 Copyright (c) 2026 Bruno Salezze Vieira, Eduardo Machado Silva and Antônio Augusto Chaves
-Copyright (c) 2021 Antonio Augusto Chaves (ORSP-SantaCasa and ORSP-Australia: code and instances)
+Copyright (c) 2021 Antonio Augusto Chaves
 Copyright (c) 2023 Antonio Augusto Chaves (RKO_Cpp v1.0)
 
 This license covers the code, the instances and the other files of this repository. Parts
-of them are derived from ORSP-SantaCasa, ORSP-Australia and RKO_Cpp v1.0, which were released
-under this same license with the copyright notices above.
+of them are derived from RKO_Cpp v1.0, which was released under this same license with the
+copyright notices above.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
