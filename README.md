@@ -102,7 +102,6 @@ The most used options:
 | `-j, --threads N` | cooperating search threads per run, sharing an elite pool (default 1) |
 | `--max-evals N` | also stop after N decoded solutions: the run then does not depend on the computer's speed |
 | `--target VALUE` | also stop when a makespan ≤ VALUE days is found (time-to-target plots) |
-| `--legacy-decoder` | decode exactly like the original case-study program (see [Models](#models)) |
 | `--no-availability` | ignore availability slots (the paper's "No AS" scenario) |
 | `--lower-bounds` | print lower bounds on the makespan (the paper's relaxed models and others, in milliseconds) and exit; `--write-lp PREFIX` also writes the relaxed models for a MIP solver |
 | `--business-hours "DAYS HH:MM-HH:MM"` | give business hours to the operating rooms of any instance, e.g. `"mon-sat 07:00-15:00"` (see `--help` for the other `--business-*` options) |
@@ -116,7 +115,7 @@ Examples:
 
 ```sh
 # 15 runs of BRKGA-QL on the smallest case-study instance with the paper's time limit
-bin/orsp -i instances/case-study/p070 -t 60 -r 15 --legacy-decoder -o p070.csv
+bin/orsp -i instances/case-study/p070 -t 60 -r 15 -o p070.csv
 
 # Simulated annealing on a literature instance with business hours; save the schedule
 bin/orsp -i instances/literature/business-hours/CASE_01.dat -m sa -t 120 --schedule case01.csv --validate
@@ -131,14 +130,11 @@ bin/orsp -i instances/case-study/p070 --shaking swap,mirror --local-search swap,
 
 All parameters default to the paper's values (Section 5.1).
 
-### Models
+### Model
 
-The decoder has two models, and choosing one matters when you compare results.
+The decoder implements the model described in the paper: every task books one unit of each equipment type it needs, and a room stays occupied while its patient waits there, blocked, for the next room.
 
-- **Paper model** (default). Implements the model described in the paper. Every task books one unit of each equipment type it needs. A room stays occupied while its patient waits there, blocked, for the next room.
-- **Legacy model** (`--legacy-decoder`). Reproduces the decoder of the original case-study program, which computed the paper's case-study table. That program read the equipment data but never booked it, and it released a room as soon as the task ended, even when the patient stayed in it, blocked. Its schedules can therefore place two patients in one room at the same time. This decoder gives the same makespan as the original decoder on every key vector tested, and it reproduces the 40 best solutions of the paper's case-study table.
-
-The paper model adds constraints, so its optimal makespans can only be equal or longer. On p070, five 60-second runs of BRKGA-QL found 6.722 days at best with the paper model, and 6.615 with the legacy model. Use `--legacy-decoder` to compare with the paper's case-study table, and the default model for new work. The literature instances have no equipment, and their results in the paper were produced with RKO code that is not available. The default model follows the paper's description, so use it for them.
+On p070, five 60-second runs of BRKGA-QL found 6.722 days at best. The literature instances have no equipment, and their results in the paper were produced with RKO code that is not available. The model follows the paper's description.
 
 ## Repository layout
 
@@ -173,4 +169,4 @@ If you use this code or the instances, please cite the paper ([CITATION.cff](CIT
 
 ## License
 
-The code and the instances are released under the MIT License, the license of the three projects they come from; see [LICENSE](LICENSE). Parts of the code derive from ORSP-SantaCasa, ORSP-Australia (© 2021 Antonio Augusto Chaves) and RKO_Cpp v1.0 (© 2023 Antonio Augusto Chaves). The case-study and rescheduling instances come from ORSP-SantaCasa, and the literature instances from ORSP-Australia, which distributed them under the same license. The literature instances are those of Burdett and Kozan (2018); please cite their paper when you use them (see [Citing](#citing)).
+The code and the instances are released under the MIT License, the license of the projects they come from; see [LICENSE](LICENSE). Parts of the code derive from RKO_Cpp v1.0 (© 2023 Antonio Augusto Chaves). The literature instances are those of Burdett and Kozan (2018); please cite their paper when you use them (see [Citing](#citing)).
