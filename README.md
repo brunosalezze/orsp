@@ -4,7 +4,7 @@ This repository holds the code and instances of the paper
 
 > Bruno Salezze Vieira, Eduardo Machado Silva and Antônio Augusto Chaves.
 > *Random-Key Algorithms for Optimizing Integrated Operating Room Scheduling.*
-> Manuscript submitted to Applied Soft Computing.
+> *Applied Soft Computing* 180 (2025) 113368. <https://doi.org/10.1016/j.asoc.2025.113368>
 
 The program schedules a patient's whole stay together with the people and equipment it needs. A stay can include a pre-operative bed, an operating room (OR), the intensive care unit (ICU), post-surgery recovery and a ward. The schedule also assigns surgeons and surgical equipment, respects the availability slots (AS) of every resource and minimises the makespan. This is the *Integrated Operating Room Scheduling Problem* (IORSP).
 
@@ -177,7 +177,8 @@ If you use this code or the instances, please cite the paper ([CITATION.cff](CIT
   year    = {2025},
   issn    = {1568-4946},
   doi     = {10.1016/j.asoc.2025.113368},
-  url     = {https://www.sciencedirect.com/science/article/pii/S1568494625006799}
+  url     = {https://www.sciencedirect.com/science/article/pii/S1568494625006799},
+  keywords = {Surgery scheduling, Metaheuristic, Reinforcement learning, Random-key optimizer}
 }
 ```
 
