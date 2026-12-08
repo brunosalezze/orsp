@@ -1,0 +1,25 @@
+# Build output (make distclean removes both)
+/build/
+/bin/
+
+# Results of your own runs; the paper's values are kept in results/reference/
+/results/*.csv
+/results/*.csv.part.*
+
+# Schedules and charts written in the working directory
+/*.csv
+/*.png
+
+# Python, editors, operating systems
+__pycache__/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+desktop.ini
+
+# LaTeX sources of the manuscript. They include the cover letter and the corresponding
+# author's contact details, so they are kept out of the repository by default; remove this
+# line to publish them.
+/paper/

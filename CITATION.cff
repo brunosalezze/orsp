@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or its instances, please cite the paper below."
+title: "ORSP: Random-Key Algorithms for Integrated Operating Room Scheduling"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Vieira
+    given-names: Bruno Salezze
+  - family-names: Silva
+    given-names: Eduardo Machado
+  - family-names: Chaves
+    given-names: Antônio Augusto
+keywords:
+  - operating room scheduling
+  - random-key optimizer
+  - BRKGA
+  - Q-learning
+  - simulated annealing
+  - iterated local search
+preferred-citation:
+  type: article
+  title: "Random-Key Algorithms for Optimizing Integrated Operating Room Scheduling"
+  authors:
+    - family-names: Vieira
+      given-names: Bruno Salezze
+    - family-names: Silva
+      given-names: Eduardo Machado
+    - family-names: Chaves
+      given-names: Antônio Augusto
+  journal: "Applied Soft Computing"
+  status: submitted

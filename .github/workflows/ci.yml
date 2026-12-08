@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / ${{ matrix.cxx }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, cxx: g++-13 }
+          - { os: ubuntu-24.04, cxx: g++-14 }
+          - { os: ubuntu-24.04, cxx: clang++-18 }
+          - { os: macos-15, cxx: g++-14 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make -j4 CXX=${{ matrix.cxx }}
+      - name: Unit tests
+        run: make test CXX=${{ matrix.cxx }}
+
+  sanitizers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests with AddressSanitizer and UBSan
+        run: make -j4 test MODE=sanitize CXX=g++-14
+
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make -j4 CXX=g++-14
+      - name: Short runs of every method on the smallest instances
+        run: |
+          for method in brkga-ql brkga sa ils; do
+            RUNS=1 TIME_SCALE=0.2 scripts/run_experiments.sh experiments/smoke.csv "$method" --validate
+          done
+      - name: Summary
+        run: python3 scripts/summarize_results.py results/smoke_*.csv
