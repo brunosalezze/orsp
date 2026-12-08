@@ -163,7 +163,25 @@ Contributions are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) explains how to bu
 
 ## Citing
 
-If you use this code or the instances, please cite the paper ([CITATION.cff](CITATION.cff)). For the literature instances, also cite:
+If you use this code or the instances, please cite the paper ([CITATION.cff](CITATION.cff)):
+
+> Bruno Salezze Vieira, Eduardo Machado Silva, and Antônio Augusto Chaves (2025). Random-key algorithms for optimizing integrated Operating Room Scheduling. *Applied Soft Computing* 180, 113368. <https://doi.org/10.1016/j.asoc.2025.113368>
+
+```bibtex
+@article{VIEIRA2025113368,
+  title   = {Random-key algorithms for optimizing integrated Operating Room Scheduling},
+  author  = {Vieira, Bruno Salezze and Silva, Eduardo Machado and Chaves, Antônio Augusto},
+  journal = {Applied Soft Computing},
+  volume  = {180},
+  pages   = {113368},
+  year    = {2025},
+  issn    = {1568-4946},
+  doi     = {10.1016/j.asoc.2025.113368},
+  url     = {https://www.sciencedirect.com/science/article/pii/S1568494625006799}
+}
+```
+
+For the literature instances, also cite:
 
 > R. L. Burdett and E. Kozan (2018). An integrated approach for scheduling health care activities in a hospital. *European Journal of Operational Research* 264(2), 756–773.
 

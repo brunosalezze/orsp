@@ -28,4 +28,9 @@ preferred-citation:
     - family-names: Chaves
       given-names: Antônio Augusto
   journal: "Applied Soft Computing"
-  status: submitted
+  volume: 180
+  pages: "113368"
+  year: 2025
+  issn: "1568-4946"
+  doi: "10.1016/j.asoc.2025.113368"
+  url: "https://www.sciencedirect.com/science/article/pii/S1568494625006799"
